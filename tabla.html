@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cuadro Comparativo</title>
+    <link rel="stylesheet" href="tabla.css">
+    <link rel="stylesheet" href="videos.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Etica digital </div>
+    <nav>
+        <a href="index.html">INICIO</a>
+        <a href="tabla.html">VIDEOS</a>
+        <a href="biografias.html">BIOGRAFIAS</a>
+        
+    </nav>
+</header>
+
+
+
+
+<div class="container">
+
+
+    <section class="blog-container">
+
+    <div class="card">
+        <video controls>
+            <source src="imgs/Etica .mp4" type="video/mp4">
+        </video>
+        <div class="card-content">
+            <h3>¿Qué es la ética digital?</h3>
+        </div>
+    </div>
+
+    <div class="card">
+        <video controls>
+            <source src="video2.mp4" type="video/mp4">
+        </video>
+        <div class="card-content">
+            <h3>Impacto de las redes sociales</h3>
+        </div>
+    </div>
+
+</section>
+
+   
+
+</div>
+
+<section class="banner-bar">
+    <img src="imgs/banner.jpeg" alt="Banner Sociología Digital">
+</section>
+
+
+
+
+<script>
+const videos = document.querySelectorAll("video");
+
+videos.forEach(video => {
+    video.addEventListener("click", () => {
+
+        // Quitar clase a todos
+        videos.forEach(v => v.classList.remove("video-grande"));
+
+        // Agregar al seleccionado
+        video.classList.add("video-grande");
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(90deg, #ff2f92, #7b3fe4);
+
+    background-size: 400% 400%;
+    animation: fondoAnimado 12s ease infinite;
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+@keyframes fondoAnimado {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+header {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 80px;
+}
+
+
+header{
+    background: linear-gradient(90deg, #ff2f92, #7b3fe4);
+    padding: 25px 60px;
+
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 28px;
+    color: white;
+}
+
+nav a {
+    margin-left: 30px;
+    text-decoration: none;
+    color: white;
+    font-size: 20px;   
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    opacity: 0.7;
+}
+
+
+
+.container {
+    flex: 1;
+    padding: 60px;
+    width: 95%;
+    max-width: 1400px;
+    margin: 60px auto;
+
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+}
+
+
+h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 40px;   
+    font-weight: 700;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 20px;   
+}
+
+
+th {
+    background: linear-gradient(90deg, #ff2f92, #7b3fe4);
+
+    padding: 20px;
+    font-size: 19px;
+    text-align: left;
+    border: 1px solid rgba(255,255,255,0.4); 
+}
+
+
+td {
+    padding: 22px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.8;
+    border: 1px solid rgba(255,255,255,0.35); 
+}
+
+
+tr:not(:last-child) td {
+    border-bottom: 1px solid rgba(255,255,255,0.4);
+}
+
+tr:hover {
+    background: rgba(255,255,255,0.18);
+}
+
+
+tr {
+    transition: 0.3s;
+}
+
+tr:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+
+.banner-bar {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+}
+
+.banner-bar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+
+
+
+.card video {
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+
+.video-grande {
+    transform: scale(1.3);
+    z-index: 10;
+    position: relative;
+}
+
+
+.card {
+    transition: 0.3s;
+}
+
+.card:has(.video-grande) {
+    z-index: 10;
+}
+
+.blog-container:has(.video-grande) .card:not(:has(.video-grande)) {
+    opacity: 0.4;
+}

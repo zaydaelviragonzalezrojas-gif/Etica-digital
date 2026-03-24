@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(90deg, #ff2f92, #7b3fe4);
+    background-size: 400% 400%;
+    animation: fondoAnimado 12s ease infinite;
+    color: #fff;
+}
+
+@keyframes fondoAnimado {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: linear-gradient(90deg, #ff2f92, #7b3fe4);
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+    nav {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center;
+    gap: 15px;
+}
+
+
+.logo {
+    font-weight: 700;
+    font-size: 28px;
+}
+
+nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 700;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    opacity: 0.7;
+}
+
+.titulo-principal {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.titulo-principal h1 {
+    font-size: 36px;
+    font-weight: 700;
+}
+
+/* Blog container */
+.blog-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+.card video {
+    width: 100%;
+    height: 250px; 
+    object-fit: cover;
+    border-radius: 20px 20px 0 0;
+}
+
+.card-content {
+    padding: 15px;
+    text-align: center;
+}
+
+.card-content h3 {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+
+@media (max-width: 768px) {
+    .titulo-principal h1 {
+        font-size: 28px;
+    }
+
+    .card video {
+        height: 200px;
+    }
+
+    .blog-container {
+        grid-template-columns: 1fr;
+        padding: 10px;
+        gap: 20px;
+    }
+    @media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        margin: 5px 10px;
+        font-size: 16px;
+    }
+}
+}
+
+
+
+
+
+
+
+
+.card video {
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+
+.video-grande {
+    transform: scale(1.3);
+    z-index: 10;
+    position: relative;
+}
+
+
+
+.card {
+    transition: 0.3s;
+}
+
+.card:has(.video-grande) {
+    z-index: 10;
+}
+
+.blog-container:has(.video-grande) .card:not(:has(.video-grande)) {
+    opacity: 0.4;
+}
